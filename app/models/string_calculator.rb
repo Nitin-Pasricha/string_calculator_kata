@@ -6,7 +6,9 @@ class StringCalculator
     return 0 if numbers_string.blank?
     custom_delimiter = nil
     if numbers_string.start_with?("//")
-      custom_delimiter = numbers_string.split("\n")[0].split("//")[1]
+      custom_delimiter = numbers_string.split("//")[1].split("\n")[0]
+      custom_delimiter.delete_prefix!("[")
+      custom_delimiter.delete_suffix!("]")
       numbers_string = numbers_string.split("\n")[1]
     end
     delimiters = [",", "\n"]
