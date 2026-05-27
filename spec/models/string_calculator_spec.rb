@@ -33,6 +33,9 @@ RSpec.describe "StringCalculator", type: :model do
   end
 
   describe ".get_add_invoked_count" do
+    before do
+      StringCalculator.reset_add_invoked_count
+    end
     it "returns 0 if the add method has not been invoked" do
       expect(StringCalculator.get_add_invoked_count).to eq(0)
     end
@@ -44,6 +47,14 @@ RSpec.describe "StringCalculator", type: :model do
       StringCalculator.add("1,2")
       StringCalculator.add("3,4")
       expect(StringCalculator.get_add_invoked_count).to eq(2)
+    end
+  end
+
+  describe ".reset_add_invoked_count" do
+    it "resets the add invoked count to 0" do
+      StringCalculator.add("1,2")
+      StringCalculator.reset_add_invoked_count
+      expect(StringCalculator.get_add_invoked_count).to eq(0)
     end
   end
 end
