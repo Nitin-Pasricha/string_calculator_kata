@@ -1,5 +1,8 @@
 class StringCalculator
+  @@add_invoked_count = 0
+
   def self.add(numbers_string)
+    @@add_invoked_count += 1
     return 0 if numbers_string.blank?
     custom_delimiter = nil
     if numbers_string.start_with?("//")
@@ -14,5 +17,13 @@ class StringCalculator
     negative_numbers = numbers.select { |number| number < 0 }
     raise "Negatives not allowed: #{negative_numbers.join(",")}" if negative_numbers.any?
     numbers.sum
+  end
+
+  def self.get_add_invoked_count
+    @@add_invoked_count ||= 0
+  end
+
+  def self.reset_add_invoked_count
+    @@add_invoked_count = 0
   end
 end
