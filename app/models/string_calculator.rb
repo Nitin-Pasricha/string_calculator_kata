@@ -16,6 +16,7 @@ class StringCalculator
     numbers = numbers_string.split(Regexp.union(delimiters)).map(&:to_i)
     negative_numbers = numbers.select { |number| number < 0 }
     raise "Negatives not allowed: #{negative_numbers.join(",")}" if negative_numbers.any?
+    numbers = numbers.select { |number| number <= 1000 }
     numbers.sum
   end
 
