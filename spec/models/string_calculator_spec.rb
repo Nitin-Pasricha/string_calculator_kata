@@ -31,4 +31,19 @@ RSpec.describe "StringCalculator", type: :model do
       expect { StringCalculator.add("1,-2,-3") }.to raise_error("Negatives not allowed: -2,-3")
     end
   end
+
+  describe ".get_add_invoked_count" do
+    it "returns 0 if the add method has not been invoked" do
+      expect(StringCalculator.get_add_invoked_count).to eq(0)
+    end
+    it "returns 1 if the add method has been invoked" do
+      StringCalculator.add("1,2")
+      expect(StringCalculator.get_add_invoked_count).to eq(1)
+    end
+    it "returns 2 if the add method has been invoked twice" do
+      StringCalculator.add("1,2")
+      StringCalculator.add("3,4")
+      expect(StringCalculator.get_add_invoked_count).to eq(2)
+    end
+  end
 end
