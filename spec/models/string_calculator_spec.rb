@@ -28,6 +28,7 @@ RSpec.describe "StringCalculator", type: :model do
 
     it "throws an error if the string contains a negative number" do
       expect { StringCalculator.add("1,-2") }.to raise_error("Negatives not allowed: -2")
+      expect { StringCalculator.add("1,-2,-3") }.to raise_error("Negatives not allowed: -2,-3")
     end
   end
 end
