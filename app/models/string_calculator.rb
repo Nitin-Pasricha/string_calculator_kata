@@ -1,7 +1,16 @@
 class StringCalculator
   def self.add(numbers_string)
     return 0 if numbers_string.blank?
-    numbers = numbers_string.split(/[\n,]/).map(&:to_i)
+    custom_delimiter = nil
+    if numbers_string.start_with?("//")
+      custom_delimiter = numbers_string.split("\n")[0].split("//")[1]
+      numbers_string = numbers_string.split("\n")[1]
+    end
+    delimiters = [",", "\n"]
+    if custom_delimiter
+      delimiters << custom_delimiter
+    end
+    numbers = numbers_string.split(Regexp.union(delimiters)).map(&:to_i)
     numbers.sum
   end
 end
