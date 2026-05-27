@@ -30,6 +30,11 @@ RSpec.describe "StringCalculator", type: :model do
       expect { StringCalculator.add("1,-2") }.to raise_error("Negatives not allowed: -2")
       expect { StringCalculator.add("1,-2,-3") }.to raise_error("Negatives not allowed: -2,-3")
     end
+
+    it "ignores numbers greater than 1000" do
+      expect(StringCalculator.add("1001")).to eq(0)
+      expect(StringCalculator.add("1,1001")).to eq(1)
+    end
   end
 
   describe ".get_add_invoked_count" do
