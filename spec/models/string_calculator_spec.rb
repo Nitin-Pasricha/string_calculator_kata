@@ -43,6 +43,7 @@ RSpec.describe "StringCalculator", type: :model do
 
     it "can handle multiple custom delimiters" do
       expect(StringCalculator.add("//[*][%]\n1*2%3")).to eq(6)
+      expect(StringCalculator.add("//[--][??]\n4--5??6")).to eq(15)
     end
   end
 
