@@ -40,6 +40,10 @@ RSpec.describe "StringCalculator", type: :model do
       expect(StringCalculator.add("//[***]\n1***2***3")).to eq(6)
       expect(StringCalculator.add("//[*****]\n1*****2*****3")).to eq(6)
     end
+
+    it "can handle multiple custom delimiters" do
+      expect(StringCalculator.add("//[*][%]\n1*2%3")).to eq(6)
+    end
   end
 
   describe ".get_add_invoked_count" do
