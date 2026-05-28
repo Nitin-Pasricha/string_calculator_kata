@@ -9,12 +9,14 @@ class StringCalculator
       custom_delimiter = numbers_string.split("//")[1].split("\n")[0]
       custom_delimiter.delete_prefix!("[")
       custom_delimiter.delete_suffix!("]")
+      custom_delimiter = custom_delimiter.split("][")
       numbers_string = numbers_string.split("\n")[1]
     end
     delimiters = [",", "\n"]
     if custom_delimiter
       delimiters << custom_delimiter
     end
+    delimiters.flatten!
     numbers = numbers_string.split(Regexp.union(delimiters)).map(&:to_i)
     negative_numbers = numbers.select { |number| number < 0 }
     raise "Negatives not allowed: #{negative_numbers.join(",")}" if negative_numbers.any?
